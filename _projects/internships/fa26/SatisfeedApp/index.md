@@ -13,7 +13,7 @@ logo-full: satisfeed_logo-01.webp
 logo-thumb: satisfeed_logo-01-thumb.png
 repo-url: https://github.com/GGC-SD/SatisfeedSchools
 photos:
-- satisfeed-analytics-dashboard.png
+- satisfeed-new_ss.jpg
 - satisfeed_logo.webp
 project_key: "satisfeed-dashboard"
 sponsor_key: [ "satisfeed", "cengiz-gunay", "anca-doloc-mihu" ]

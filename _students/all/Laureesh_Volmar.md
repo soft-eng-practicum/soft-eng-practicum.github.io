@@ -10,7 +10,7 @@ major: "I.T., Conc. Software Development, I.T., Conc. Systems & Cybersecurity" #
 graduation_year: 2027 # Your expected year of graduation, written as an integer (e.g., 2025)
 cohort: "" # Your group's name, if any (e.g., "ABBA")
 skills: ["React", "Next.js", "Node.js", "TypeScript", "JavaScript", "Firebase", "Git/GitHub", "Docker", "API Development", "Debugging", "Scrum", "Amazon Web Services (AWS)"] # A short list of strings of your most notable skills (e.g., [ "Java", "JavaScript" ])
-highlights: ["3.93 GPA", "President/Dean's List", "NSF-HSI Software Development Student Intern", "IT Specialist Ceritification: Cybersecurity", "IT Specialist Ceritification: Networking", "AWS Certified Cloud Practitioner"] # A short list of strings of your most notable academic/personal achievements (e.g., [ "President's List", "Dean's List" ])
+highlights: ["3.94 GPA", "President/Dean's List", "NSF-HSI Software Development Student Intern", "IT Specialist Ceritification: Cybersecurity", "IT Specialist Ceritification: Networking", "AWS Certified Cloud Practitioner"] # A short list of strings of your most notable academic/personal achievements (e.g., [ "President's List", "Dean's List" ])
 project_key: "satisfeed-dashboard-fa26" # The unique value that corresponds to the project you completed (e.g., "chemistry-app")
 location: "Lawrenceville, GA" # Your general geographic location (e.g., "Lawrenceville, GA")
 
