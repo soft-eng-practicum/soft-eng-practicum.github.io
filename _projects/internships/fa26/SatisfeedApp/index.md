@@ -14,7 +14,7 @@ logo-thumb: satisfeed_logo-01-thumb.png
 repo-url: https://github.com/GGC-SD/SatisfeedSchools
 photos:
 - satisfeed-new_ss2.jpg
-- satisfeed_logo.webp
+- satisfeed-new_ss3.jpg
 project_key: "satisfeed-dashboard"
 sponsor_key: [ "satisfeed", "cengiz-gunay", "anca-doloc-mihu" ]
 course_key: internships
