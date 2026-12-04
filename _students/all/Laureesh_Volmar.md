@@ -84,7 +84,7 @@ I use Git and GitHub to manage my changes, review team contributions, and resolv
 
 One of my biggest challenges has been working with an existing application rather than starting from scratch. I’ve had to understand other developers’ code, troubleshoot unfamiliar problems, and make sure my changes fit the project.
 
-The access-control work has also taught me that hiding a link isn’t enough to protect data—page checks, API checks, and database rules need to work together.
+The access control work has also taught me that hiding a link isn’t enough to protect data. Page checks, API checks, and database rules need to work together.
 
 I’m proud of becoming more comfortable working independently while recognizing when to ask questions. This experience has helped me break larger features into manageable tasks, explain my decisions, and document what works and what still needs attention. It has reinforced my interest in pursuing software engineering.
 <!-- End delete -->
