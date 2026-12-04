@@ -272,11 +272,20 @@ h1.post-title {
 }
 
 .browse-body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  align-items: stretch;
+  gap: 1.25rem;
+}
+
+.browse-body > .searchable {
+  min-width: 0;
+}
+
+.browse-body > .searchable > a,
+.browse-body > .searchable > a > div {
+  display: block;
+  height: 100%;
 }
 
 .bc-fab {

@@ -15,23 +15,28 @@ nav ul {
 
 .nav {
 
-    display: inline-block;
+    display: block;
     margin: 0;
-    background: #000;
+    background: #101510;
     color: #fff;
     text-align: left;
     width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
 
 }
 
 .nav a {
 
     display: block;
-    padding: 0 16px;
+    padding: 0 18px;
     line-height: inherit;
     cursor: pointer;
     text-decoration: none;
     color: #78f047;
+    transition: background-color 0.2s ease, color 0.2s ease;
 
 }
 
@@ -41,9 +46,12 @@ nav ul {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    line-height: 45px;
+    line-height: 60px;
     font-weight: 700;
     text-transform: uppercase;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
 
 }
 
@@ -64,13 +72,31 @@ nav ul {
 
 .nav__menu-item:first-child img {
 
-    display: list-item; width: auto; height: 25px;
+    display: block; width: auto; height: 30px;
 
 }
 
-#dropdown * {
+.nav__dropdown-toggle {
 
-    margin-right: -10px;
+    position: relative;
+    border: 0;
+    background: transparent;
+    color: #78f047;
+    cursor: pointer;
+    font: inherit;
+    line-height: inherit;
+    padding: 0 42px 0 18px;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+}
+
+.nav a:focus-visible,
+.nav__dropdown-toggle:focus-visible {
+
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+    border-radius: 3px;
 
 }
 
@@ -94,8 +120,10 @@ nav ul {
     font-weight: 300;
     text-transform: none;
     position: absolute;
-    width: 100%;
-    background-color: #111;
+    min-width: 210px;
+    width: max-content;
+    background-color: #101510;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
     -webkit-animation-delay: 2s;
     -moz-animation-delay: 2s;
     animation-delay: 2s;
@@ -111,8 +139,14 @@ nav ul {
     border-top: 7px solid #78f047;
     position: absolute;
     top: 42%;
-    right: 40px;
+    right: 16px;
     transition: all 0.4s ease;
+
+}
+
+#dropdown .nav__submenu {
+
+    right: 0;
 
 }
 
@@ -135,12 +169,11 @@ nav ul {
 }
 
 /* Position dropdown menu on mobile devices */
-@media (max-width: 861px) {
+@media (max-width: 1024px) {
 
     #dropdown {
 
-        float: right;
-        padding-right: 50px;
+        margin-left: auto;
 
     }
 
@@ -149,46 +182,36 @@ nav ul {
 /* Flexbox wraps under 526px */
 @media (max-width: 525px) {
 
+    .nav__menu {
+
+        padding: 0 12px;
+        line-height: 54px;
+
+    }
+
     .nav__menu-item:first-child {
 
-        padding-top: 10px;
+        padding: 0;
 
     }
 
     #dropdown {
 
-        margin-top: 10px;
+        margin-top: 0;
 
     }
 
-    #dropdown, #dropdown * {
+    .nav__dropdown-toggle {
 
-        flex-grow: 2;
-
-    }
-
-}
-
-
-/* Reduce space between desktop-nav items on big screens */
-@media (min-width: 1270px) {
-
-    .nav__menu {
-
-        flex-wrap: nowrap;
-
-    }
-
-    .nav__menu-item:first-child ~ .first {
-
-        margin-left: 30vw;
+        padding: 0 14px;
 
     }
 
 }
+
 
 /* Turn off horizontal menu items for small screens */
-@media (max-width: 861px) {
+@media (max-width: 1024px) {
 
     .desktop-nav {
 
@@ -199,7 +222,7 @@ nav ul {
 }
 
 /* Turn off dropdown for big screens */
-@media (min-width: 862px) {
+@media (min-width: 1025px) {
 
     #dropdown {
 
@@ -212,37 +235,11 @@ nav ul {
 /* Disable all hover styles on devices that can't hover */
 @media(hover: hover) {
 
-    #dropdown:hover {
+    .nav a:not(.nav__home-link):hover,
+    .nav__dropdown-toggle:hover {
 
-        background-color: #111;
-        transition: all 0.4s ease;
-
-    }
-
-    #dropdown:hover .nav__submenu {
-
-        display: block;
-        transition: all 0.4s ease;
-
-    }
-
-    #dropdown:hover .arrow-down {
-
-        transform: rotateZ(180deg);
-        transition: all 0.4s ease;
-
-    }
-
-
-    .nav__submenu-item:hover {
-
-        background-color: #333;
-
-    }
-
-    .desktop-nav:hover * {
-
-        background: #111111;
+        background-color: #1d281d;
+        color: #a0ff78;
 
     }
 
