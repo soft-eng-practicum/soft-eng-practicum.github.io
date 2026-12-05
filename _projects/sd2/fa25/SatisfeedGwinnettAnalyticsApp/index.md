@@ -17,7 +17,7 @@ photos:
 - satisfeed_logo.webp
 
 project_key: "satisfeed-map-dashboard"
-sponsor_key: [ "satisfeed", "cengiz-gunay", "anca-doloc-mihu" ]
+sponsor_key: [ "satisfeed", "cengiz-gunay", "anca-doloc-mihu", "tim-turner" ]
 course_key: sd2
 semester_key: fa25
 cohort: "Let 'Em Cook"

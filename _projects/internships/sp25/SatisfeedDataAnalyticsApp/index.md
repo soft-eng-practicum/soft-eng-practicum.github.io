@@ -16,7 +16,7 @@ photos:
 - satisfeed-analytics-dashboard.png
 - satisfeed_logo.webp
 project_key: "satisfeed-dashboard"
-sponsor_key: [ "satisfeed", "cengiz-gunay", "tirza-leader", "anca-doloc-mihu" ]
+sponsor_key: [ "satisfeed", "cengiz-gunay", "tim-turner", "anca-doloc-mihu" ]
 course_key: internships
 semester_key: sp25
 cohort: ""
