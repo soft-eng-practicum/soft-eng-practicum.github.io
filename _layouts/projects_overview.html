@@ -2,31 +2,6 @@
 layout: default
 ---
 
-{% assign all_photos = "" | split: "," %}
-
-{% if page.course_key == nil and page.semester_key == nil %}
-    {% for sub_page in site[page.collection] %}
-        {% if sub_page.photos %}
-            {% for photo in sub_page.photos %}
-                {% assign all_photos = all_photos | push: photo %}
-            {% endfor %}
-        {% endif %}
-    {% endfor %}
-{% endif %}
-
-{% if page.course_key and page.semester_key %}
-    {% for sub_page in site.projects %}
-        {% if sub_page.course_key == page.course_key
-            and sub_page.semester_key == page.semester_key
-            and sub_page.url != page.url
-            and sub_page.photos %}
-            {% for photo in sub_page.photos %}
-                {% assign all_photos = all_photos | push: photo %}
-            {% endfor %}
-        {% endif %}
-    {% endfor %}
-{% endif %}
-
 <div class="row justify-content-center">
 
     <div class="col-lg-10 col-md-9 col-12 body_block align-content-center">
@@ -82,22 +57,6 @@ layout: default
             {% endif %}
         {% endif %}
         <hr class="project-sep">
-
-        {% if all_photos.size > 0 %}
-            <h2 class = "display-5 text-center mb-4">Event Photos</h2>
-            <div class="project_pictures mb-4">
-                <div id="slideshow">
-                    {% for photo in all_photos %}
-                        <div class="pictures">
-                            <a id="lightgallery" href="images/{{ photo }}">
-                                <img src="images/{{ photo }}">
-                            </a>
-                        </div>
-                    {% endfor %}
-                </div>
-            </div>
-            <br>
-        {% endif %}
 
         {% if page.course_key and page.semester_key %}
             {% for project in site.projects %}
@@ -355,9 +314,7 @@ layout: default
                             data-target = "#pinned-accordion"
                             aria-expanded = "false"
                             aria-controls = "pinned-news"
-                            onclick = "window.location.href = '{{ project.title
-                                | remove: ' ' | remove: '.'
-                                | remove: '(' | remove: ')' }}/'">
+                            onclick = "window.location.href = '{{ project.url }}'">
                             <span class = "text">
                                 Learn More
                             </span>
@@ -572,9 +529,7 @@ layout: default
                             data-target = "#pinned-accordion"
                             aria-expanded = "false"
                             aria-controls = "pinned-news"
-                            onclick = "window.location.href = '{{ project.title
-                                | remove: ' ' | remove: '.'
-                                | remove: '(' | remove: ')' }}/'">
+                            onclick = "window.location.href = '{{ project.url }}'">
                             <span class = "text">
                                 Learn More
                             </span>
