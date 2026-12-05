@@ -62,7 +62,7 @@ layout: default
                     {% for photo in page.photos %}
                         <div class="pictures">
                             <a id="lightgallery" href="../images/{{ photo }}">
-                                <img src="../images/{{ photo }}">
+                                <img src="../images/{{ photo }}" alt="{{ page.title }} project screenshot">
                             </a>
                         </div>
                     {% endfor %}
@@ -92,11 +92,13 @@ layout: default
 
         <section class = "basic-bio">
 
-            <div>
-                <a id="lightgallery" href="../images/{{ page.logo-full }}">
-                    <img class="logo-thumb" src="../images/{{ page.logo-thumb }}">
-                </a>
-            </div>
+            {% if page.logo-full and page.logo-thumb %}
+                <div>
+                    <a id="lightgallery" href="../images/{{ page.logo-full }}">
+                        <img class="logo-thumb" src="../images/{{ page.logo-thumb }}" alt="{{ page.title }} logo">
+                    </a>
+                </div>
+            {% endif %}
 
         </section>
 

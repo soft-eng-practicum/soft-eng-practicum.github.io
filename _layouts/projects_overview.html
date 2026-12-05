@@ -4,7 +4,7 @@ layout: default
 
 {% assign all_photos = "" | split: "," %}
 
-{% if page.course_key == nil and page.semester_key == nil %}
+{% if page.show_event_photos != false and page.course_key == nil and page.semester_key == nil %}
     {% for sub_page in site[page.collection] %}
         {% if sub_page.photos %}
             {% for photo in sub_page.photos %}
@@ -14,7 +14,7 @@ layout: default
     {% endfor %}
 {% endif %}
 
-{% if page.course_key and page.semester_key %}
+{% if page.show_event_photos != false and page.course_key and page.semester_key %}
     {% for sub_page in site.projects %}
         {% if sub_page.course_key == page.course_key
             and sub_page.semester_key == page.semester_key
@@ -90,7 +90,7 @@ layout: default
                     {% for photo in all_photos %}
                         <div class="pictures">
                             <a id="lightgallery" href="images/{{ photo }}">
-                                <img src="images/{{ photo }}">
+                                <img src="images/{{ photo }}" alt="Project event photo">
                             </a>
                         </div>
                     {% endfor %}
@@ -355,9 +355,7 @@ layout: default
                             data-target = "#pinned-accordion"
                             aria-expanded = "false"
                             aria-controls = "pinned-news"
-                            onclick = "window.location.href = '{{ project.title
-                                | remove: ' ' | remove: '.'
-                                | remove: '(' | remove: ')' }}/'">
+                            onclick = "window.location.href = '{{ project.url }}'">
                             <span class = "text">
                                 Learn More
                             </span>
@@ -572,9 +570,7 @@ layout: default
                             data-target = "#pinned-accordion"
                             aria-expanded = "false"
                             aria-controls = "pinned-news"
-                            onclick = "window.location.href = '{{ project.title
-                                | remove: ' ' | remove: '.'
-                                | remove: '(' | remove: ')' }}/'">
+                            onclick = "window.location.href = '{{ project.url }}'">
                             <span class = "text">
                                 Learn More
                             </span>
