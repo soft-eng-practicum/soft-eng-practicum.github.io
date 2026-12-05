@@ -16,7 +16,7 @@ photos:
 - satisfeed-new_ss2.jpg
 - satisfeed-new_ss3.jpg
 project_key: "satisfeed-dashboard"
-sponsor_key: [ "satisfeed", "cengiz-gunay", "anca-doloc-mihu" ]
+sponsor_key: [ "satisfeed", "cengiz-gunay", "anca-doloc-mihu", "tim-turner" ]
 course_key: internships
 semester_key: fa26
 cohort: ""
