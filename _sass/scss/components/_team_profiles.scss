@@ -35,157 +35,133 @@
     overflow: hidden;
 }
 
-.section-team .single-person.directory-entry-card {
+.section-team.project-browse-body .single-person {
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    height: 440px;
+    display: grid;
+    grid-template-rows: 144px 84px minmax(0, 1fr);
+    height: 420px;
     margin-top: 0;
-    padding: 16px;
-    background-color: #fff;
-    border: 1px solid #e5ebe8;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #dce5ef;
     border-radius: 16px;
     box-shadow: 0 4px 14px rgba(22, 52, 40, 0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.section-team .single-person.directory-entry-card::before {
-    display: none;
-}
-
-.section-team .single-person.directory-entry-card .person-image {
-    flex: 0 0 160px;
-    width: 100%;
-    height: 160px;
-    margin-bottom: 14px;
+.section-team.project-browse-body .single-person .person-image {
+    box-sizing: border-box;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
     border: 0;
     border-radius: 12px;
-    background: #edf3f0;
+    background: #edf3f8;
     overflow: hidden;
+    transition: none;
 }
 
-.section-team .single-person.directory-entry-card .person-image img {
+.section-team.project-browse-body .single-person .person-image img {
     display: block;
     width: 100%;
     height: 100%;
     border-radius: 0;
-    object-fit: cover;
 }
 
-.section-team .single-person.directory-entry-card .person-image .icon {
+.section-team.project-browse-body .single-person .person-image .icon {
     display: none;
 }
 
-.section-team .single-person.directory-entry-card .person-info {
-    flex: 0 0 auto;
+.section-team.project-browse-body .person-info {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    min-height: 0;
+    overflow: hidden;
 }
 
-.section-team .single-person.directory-entry-card .person-info .full-name {
+.section-team.project-browse-body .single-person .person-info .full-name {
     display: -webkit-box;
-    min-height: 2.6em;
+    min-height: 2.3em;
     margin-bottom: 8px;
-    color: #18352b;
-    font-size: 18px;
-    line-height: 1.3;
+    font-size: 24px;
+    line-height: 1.15;
     overflow: hidden;
+    overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
 }
 
-.section-team .single-person.directory-entry-card .person-info .speciality {
+.section-team.project-browse-body .person-info .speciality {
     display: block;
     min-height: 1.4em;
-    color: #00704a;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.section-team .single-person.directory-entry-card:hover {
-    transform: translateY(-4px);
-    border-color: #b8d4c6;
-    box-shadow: 0 12px 26px rgba(22, 52, 40, 0.14);
-}
-
-.section-team .single-person.directory-entry-card:hover .person-image {
-    padding: 0;
-    border: 0;
-}
-
-.section-team .single-person.directory-entry-card:hover .person-info .full-name {
-    color: #18352b;
-}
-
-.section-team .single-person.directory-entry-card:hover .person-info .speciality {
-    color: #00704a;
-}
-
-.section-team .profile-list-meta {
+.section-team .project-card-meta {
     display: flex;
     flex-direction: column;
-    flex: 1 1 auto;
+    gap: 6px;
     min-height: 0;
-    gap: 8px;
-    margin-top: auto;
     padding-top: 10px;
-    border-top: 1px solid #e8efeb;
+    border-top: 1px solid rgba(1, 108, 236, 0.2);
+    color: #263d5a;
+    font-size: 12px;
+    line-height: 1.35;
     overflow: hidden;
 }
 
-.section-team .project-list-meta {
-    gap: 7px;
-}
-
-.section-team .project-list-semester {
-    flex: 0 0 auto;
-    align-self: flex-start;
-    padding: 5px 9px;
-    border-radius: 999px;
-    background: #e9f3ee;
-    color: #006747;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.section-team .directory-entry-detail {
+.section-team .project-card-detail {
     display: grid;
-    grid-template-columns: 58px minmax(0, 1fr);
-    gap: 7px;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 6px;
+    align-items: start;
     min-width: 0;
-    margin: 0;
-    color: #44564f;
-    font-size: 12px;
-    line-height: 1.45;
     overflow-wrap: anywhere;
 }
 
-.section-team .directory-entry-detail > span:last-child {
+.section-team .project-card-detail > span:last-child {
     display: -webkit-box;
     overflow: hidden;
+    overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
 }
 
-.section-team .directory-entry-label {
-    color: #18352b;
+.section-team .project-card-label {
+    color: #016cec;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
     text-transform: uppercase;
 }
 
-.section-team .single-person.directory-entry-card:focus-within {
-    outline: 3px solid #00704a;
-    outline-offset: 3px;
+.section-team.project-browse-body .single-person::before {
+    background: linear-gradient(120deg, #0055bd, #0069c4);
+    transition: opacity 0.18s ease;
+}
+
+.section-team.project-browse-body .single-person:hover {
+    transform: translateY(-3px);
+    border-color: #8db9e8;
+    box-shadow: 0 10px 22px rgba(0, 52, 112, 0.25);
+}
+
+.section-team.project-browse-body .single-person:hover .person-image {
+    padding: 0;
+    border: 0;
+}
+
+.section-team.project-browse-body .single-person:hover .project-card-meta,
+.section-team.project-browse-body .single-person:hover .project-card-label {
+    color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .section-team .single-person.directory-entry-card {
+    .section-team.project-browse-body .single-person {
         transition: none;
     }
 }

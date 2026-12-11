@@ -29,6 +29,4 @@ Website overhaul (🌟 you are here!) by [Leonardo Motta](/students/fa25/Leonard
   
 🎯 *We would like to give a very special thank you to all of the project clients who devoted time to work with the students!*  
 
-<div style = "margin-top: 25%;">
 {% include news_bulletin.html %}
-</div>
