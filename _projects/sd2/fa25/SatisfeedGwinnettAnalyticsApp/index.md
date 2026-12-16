@@ -9,15 +9,15 @@ client: "Satisfeed"
 client-url: "https://www.satisfeed.org/"
 # demo-url: https://github.com
 description: "An interactive dashboard that maps food-distribution needs and resources across Gwinnett County schools to support faster, data-driven decisions."
-logo-full: satisfeed_logo-01.webp
+logo-full: Satisfeed_logo_long.png
 logo-thumb: satisfeed_logo-01-thumb.png
 repo-url: https://github.com/GGC-SD/SatisfeedSchools
 photos:
 - satisfeed-map-dashboard.png
 - satisfeed_logo.webp
 
-project_key: "satisfeed-map-dashboard"
-sponsor_key: [ "satisfeed", "cengiz-gunay", "anca-doloc-mihu" ]
+project_key: "satisfeed-dashboard"
+sponsor_key: [ "satisfeed", "cengiz-gunay", "anca-doloc-mihu", "tim-turner" ]
 course_key: sd2
 semester_key: fa25
 cohort: "Let 'Em Cook"
