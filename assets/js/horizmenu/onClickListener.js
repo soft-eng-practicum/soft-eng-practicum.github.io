@@ -1,29 +1,33 @@
 const dropdownLI = document.querySelector('#dropdown');
+const dropdownToggle = dropdownLI.querySelector('.nav__dropdown-toggle');
 
-dropdownLI.addEventListener('click', (event) => {
-    event.stopPropagation();
-
-    if (!dropdownLI.classList.contains('clicked')) {
-
-        dropdownLI.classList.add('clicked');
-
-    } else {
-
-        dropdownLI.classList.remove('clicked');
-
-    }
+dropdownToggle.addEventListener('click', () => {
+    const isOpen = dropdownLI.classList.toggle('clicked');
+    dropdownToggle.setAttribute('aria-expanded', isOpen);
 });
 
 document.addEventListener('click', () => {
-
     dropdownLI.classList.remove('clicked');
+    dropdownToggle.setAttribute('aria-expanded', 'false');
+});
 
-})
+dropdownLI.addEventListener('click', (event) => {
+    event.stopPropagation();
+});
+
+dropdownLI.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        dropdownLI.classList.remove('clicked');
+        dropdownToggle.setAttribute('aria-expanded', 'false');
+        dropdownToggle.focus();
+    }
+});
 
 const iframes = document.querySelectorAll('iframe');
 
 iframes.forEach(iframe => {
     iframe.addEventListener('touchstart', () => {
-        dropdownLI.remove('clicked');
+        dropdownLI.classList.remove('clicked');
+        dropdownToggle.setAttribute('aria-expanded', 'false');
     });
 });

@@ -35,6 +35,137 @@
     overflow: hidden;
 }
 
+.section-team.project-browse-body .single-person {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: 144px 84px minmax(0, 1fr);
+    height: 420px;
+    margin-top: 0;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #dce5ef;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(22, 52, 40, 0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.section-team.project-browse-body .single-person .person-image {
+    box-sizing: border-box;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    border: 0;
+    border-radius: 12px;
+    background: #edf3f8;
+    overflow: hidden;
+    transition: none;
+}
+
+.section-team.project-browse-body .single-person .person-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+}
+
+.section-team.project-browse-body .single-person .person-image .icon {
+    display: none;
+}
+
+.section-team.project-browse-body .person-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.section-team.project-browse-body .single-person .person-info .full-name {
+    display: -webkit-box;
+    min-height: 2.3em;
+    margin-bottom: 8px;
+    font-size: 24px;
+    line-height: 1.15;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.section-team.project-browse-body .person-info .speciality {
+    display: block;
+    min-height: 1.4em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.section-team .project-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(1, 108, 236, 0.2);
+    color: #263d5a;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow: hidden;
+}
+
+.section-team .project-card-detail {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 6px;
+    align-items: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.section-team .project-card-detail > span:last-child {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.section-team .project-card-label {
+    color: #016cec;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.section-team.project-browse-body .single-person::before {
+    background: linear-gradient(120deg, #0055bd, #0069c4);
+    transition: opacity 0.18s ease;
+}
+
+.section-team.project-browse-body .single-person:hover {
+    transform: translateY(-3px);
+    border-color: #8db9e8;
+    box-shadow: 0 10px 22px rgba(0, 52, 112, 0.25);
+}
+
+.section-team.project-browse-body .single-person:hover .person-image {
+    padding: 0;
+    border: 0;
+}
+
+.section-team.project-browse-body .single-person:hover .project-card-meta,
+.section-team.project-browse-body .single-person:hover .project-card-label {
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-team.project-browse-body .single-person {
+        transition: none;
+    }
+}
+
 .section-team .single-person:hover {
     box-shadow: 0 5px 7px -1px rgba(51, 51, 51, 0.46);
 }
@@ -73,6 +204,8 @@
 }
 
 .section-team .single-person .person-image img {
+    display: block;
+    width: 100%;
     border-radius: 50%;
     object-fit: cover;
     aspect-ratio: 1 / 1;

@@ -40,7 +40,7 @@ title: "Browse All Institutional Participants"
             {% endfor %}
             {% assign size = data.size | minus: 1 %}
             {% assign data = data | slice: 0, size %}
-            <div class="col-sm-6 col-lg-4 col-xl-3 searchable"
+            <div class="searchable"
                 data-name="{{ org.title }}"
                 data-type = "{{ org.sponsor_type }}"
                 data-industry="{{ org.industry }}"
@@ -49,7 +49,7 @@ title: "Browse All Institutional Participants"
                 <a href = "{{ org.url }}" class = "text-decoration-none d-block"
                     style = "height: 100%;">
                     <div>
-                        <div class="single-person">
+                        <div class="single-person directory-entry-card profile-list-card">
                             <div class="person-image">
                                 {% if org.logo.size > 4 %}
                                     <img src="/assets/img/partners/{{ org.logo }}"
@@ -66,6 +66,14 @@ title: "Browse All Institutional Participants"
                                 <h3 class="full-name">{{ org.title }}</h3>
                                 <span class="speciality">{{ org.sponsor_type }}</span>
                             </div>
+                            {% if org.industry %}
+                                <div class="profile-list-meta">
+                                    <p class="directory-entry-detail">
+                                        <span class="directory-entry-label">Industry</span>
+                                        <span>{{ org.industry }}</span>
+                                    </p>
+                                </div>
+                            {% endif %}
                         </div>
                     </div>
                 </a>
