@@ -1,0 +1,49 @@
+{% assign all_posts = site.categories[include.category] | sort: "date", "first" | reverse %}
+{% assign regular_posts = "" | split: "," %}
+{% assign updated_posts = "" | split: "," %}
+{% assign cutoff = site.time | date: "%s" | minus: 2592000 %}
+
+{% for post in all_posts %}
+    {% unless include.category != "Pinned" and post.categories contains "Pinned" %}
+        {% assign post_modified = post.last_modified | date: "%s" | plus: 0 %}
+        {% if post.last_modified and post_modified >= cutoff %}
+            {% assign updated_posts = updated_posts | push: post %}
+        {% else %}
+            {% assign regular_posts = regular_posts | push: post %}
+        {% endif %}
+    {% endunless %}
+{% endfor %}
+
+{% assign updated_posts = updated_posts | sort: "last_modified", "first" | reverse %}
+{% assign post_count = regular_posts.size | plus: updated_posts.size %}
+{% assign shown_count = 0 %}
+
+<ul class="news-list">
+    {% for post in updated_posts %}
+        {% if post.url and shown_count < 10 %}
+            <li>
+                <a class="news-list-item" href="{{ post.url }}">
+                    <time class="news-list-date" datetime="{{ post.last_modified | date: '%Y-%m-%d' }}">{{ post.last_modified | date_to_string: "ordinal", "US" }}</time>
+                    <span class="badge bg-primary news-list-updated">Updated</span>
+                    <span class="news-list-title">{{ post.title }}</span>
+                </a>
+            </li>
+            {% assign shown_count = shown_count | plus: 1 %}
+        {% endif %}
+    {% endfor %}
+    {% for post in regular_posts %}
+        {% if post.url and shown_count < 10 %}
+            <li>
+                <a class="news-list-item" href="{{ post.url }}">
+                    <time class="news-list-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_string: "ordinal", "US" }}</time>
+                    <span class="news-list-title">{{ post.title }}</span>
+                </a>
+            </li>
+            {% assign shown_count = shown_count | plus: 1 %}
+        {% endif %}
+    {% endfor %}
+</ul>
+
+{% if post_count > shown_count %}
+    <a class="badge bg-primary news-see-more" href="/posts/">See all posts</a>
+{% endif %}

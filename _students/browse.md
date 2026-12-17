@@ -37,7 +37,7 @@ title: "Browse All Student Participants"
             {% endfor %}
             {% assign size = data.size | minus: 1 %}
             {% assign data = data | slice: 0, size %}
-            <div class="col-sm-6 col-lg-4 col-xl-3 searchable"
+            <div class="searchable"
                 data-name="{{ student.title }}"
                 data-role="{{ student.project_role }}"
                 data-major="{{ student.major }}"
@@ -47,7 +47,7 @@ title: "Browse All Student Participants"
                 <a href = "{{ student.url }}" class = "text-decoration-none d-block"
                     style = "height: 100%;">
                     <div>
-                        <div class="single-person">
+                        <div class="single-person directory-entry-card profile-list-card">
                             <div class="person-image">
                                 {% if student.logo.size > 4 %}
                                     <img src="/assets/img/students/{{ student.logo }}"
@@ -64,6 +64,22 @@ title: "Browse All Student Participants"
                                 <h3 class="full-name">{{ student.title }}</h3>
                                 <span class="speciality">{{ student.project_role }}</span>
                             </div>
+                            {% if student.major or student.graduation_year %}
+                                <div class="profile-list-meta">
+                                    {% if student.major %}
+                                        <p class="directory-entry-detail">
+                                            <span class="directory-entry-label">Major</span>
+                                            <span>{{ student.major }}</span>
+                                        </p>
+                                    {% endif %}
+                                    {% if student.graduation_year %}
+                                        <p class="directory-entry-detail">
+                                            <span class="directory-entry-label">Class</span>
+                                            <span>{{ student.graduation_year }}</span>
+                                        </p>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
                         </div>
                     </div>
                 </a>
