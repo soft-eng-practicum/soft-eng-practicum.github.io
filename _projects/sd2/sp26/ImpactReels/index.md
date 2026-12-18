@@ -1,15 +1,12 @@
 ---
 layout: project_page
-title: "AI Video Generator"
+title: "Impact Reels MVP"
 phrase: "Turn uploaded photos and videos into short highlight reels"
 tech: [ "Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "FFmpeg", "RustFS", "Docker Desktop Kubernetes", "kubectl" ]
 prof: "doloc-mihu"
 client: "Airoz Digital"
 client-url: "https://www.airozdigital.com/"
 description: "A local MVP that turns uploaded photos and videos into silent 30–60 second highlight reels, with optional style prompts and preview, download, and gallery management."
-logo-full: ""
-logo-thumb: ""
-photos: []
 project_key: "ai-video-generator"
 sponsor_key: [ "britney-hull", "anca-doloc-mihu", "cengiz-gunay" ]
 course_key: "sd2"
