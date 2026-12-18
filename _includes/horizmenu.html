@@ -1,12 +1,12 @@
 {% comment %} TODO: Create horizontal menu {% endcomment %}
 
-<nav class = "nav">
+<nav class = "nav" aria-label="Primary navigation">
 
     <ul class = "nav__menu">
 
         <li class = "nav__menu-item">
 
-            <a href = "{{ '/' | relative_url }}">
+            <a class="nav__home-link" href = "{{ '/' | relative_url }}">
 
                 <img src = "{{ '/assets/img/arcade-font-writer_2.png' | relative_url}}" alt = "Soft Eng Practicum Logo"/>
 
@@ -58,6 +58,16 @@
 
         <li class = "nav__menu-item desktop-nav">
 
+            <a href = "{{ '/projects/internships/' | relative_url }}">
+
+                Internships
+
+            </a>
+
+        </li>
+
+        <li class = "nav__menu-item desktop-nav">
+
             <a href = "{{ '/posts/' | relative_url }}">
 
                 Posts
@@ -78,14 +88,15 @@
 
         <li class = "nav__menu-item" id = "dropdown">
 
-            <a href = "#">Learn More
+            <button class="nav__dropdown-toggle" type="button" aria-expanded="false" aria-controls="nav-submenu">
+                Learn More
 
                 <span class = "arrow-down"></span>
 
-            </a>
+            </button>
 
             <!--<SubMenu />-->
-            <ul class = "nav__submenu">
+            <ul class = "nav__submenu" id="nav-submenu">
 
                 <!--
                 <li class = "nav__submenu-item"><a href = "{{ '/featured/' | relative_url }}">Featured</a></li>
@@ -96,6 +107,8 @@
                 <li class = "nav__submenu-item"><a href = "{{ '/partners/browse.html' | relative_url }}">Partners</a></li>
 
                 <li class = "nav__submenu-item"><a href = "{{ '/projects/' | relative_url }}">Projects</a></li>
+
+                <li class = "nav__submenu-item"><a href = "{{ '/projects/internships/' | relative_url }}">Internships</a></li>
 
                 <li class = "nav__submenu-item"><a href = "{{ '/posts/' | relative_url }}">Posts</a></li>
 

@@ -42,10 +42,6 @@
                 Get the total number of projects.
             {% endcomment %}
 
-            {% assign all_projects_total = 0 %}
-            {% if page.course_key == "sd2" %}
-                {% assign all_projects_total = 89 %}
-            {% endif %}
             {% assign total_since = 2025 %}
             {% if page.course_key == "sd2" %}
                 {% assign total_since = 2016 %}
@@ -53,19 +49,11 @@
 
             {% assign course_projects = site.projects
                 | where: "course_key", page.course_key %}
+            {% assign project_pages = course_projects
+                | where_exp: "p", "p.layout == 'project_page'" %}
+            {% assign all_projects_total = project_pages | size %}
             {% assign sorted_semesters = course_projects
                 | sort: "sort_val" | group_by: "sort_val" | reverse %}
-
-            {% for semester in sorted_semesters %}
-                {% unless semester.name == "" or semester.name == nil %}
-                    {% assign total_projects = site.projects
-                        | where: "course_key", page.course_key
-                        | where: "semester_key", semester.items[0].semester_key %}
-                    {% assign total_num = total_projects | size | minus: 1 %}
-                    {% assign all_projects_total = all_projects_total
-                        | plus: total_num %}
-                {% endunless %}
-            {% endfor %}
 
             <h1 class="directory__title">
                 <span class="directory__title--top">Projects</span>
@@ -94,6 +82,28 @@
             | sort: "sort_val" | group_by: "sort_val" | reverse %}
 
         <section class="directory__profiles">
+            {% if page.course_key == "internships" %}
+                {% assign internship_project_pages = project_pages
+                    | where_exp: "p", "p.semester_key" %}
+                {% assign internship_semesters = internship_project_pages
+                    | group_by: "semester_key" | reverse %}
+                {% for semester in internship_semesters %}
+                    {% assign semester_overview = course_projects
+                        | where: "semester_key", semester.name
+                        | where_exp: "p", "p.layout == 'projects_overview'" %}
+                    {% if semester_overview.size == 0 %}
+                    <a href="{{ semester.items[0].url }}" class="section-link">
+                        <section class="directory__profile">
+                            <img src="{{ '/assets/img/nav_logo.webp' | relative_url}}" alt="GGC Grizzlies Icon" class="directory__picture">
+                            <span class="directory__name">{{ semester.name
+                                | replace: "sp", "Spring 20"
+                                | replace: "fa", "Fall 20" }}</span>
+                            <span class="directory__value">{{ semester.items.size }}<span>Projects</span></span>
+                        </section>
+                    </a>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
             {% for semester in sorted_semesters %}
                 {% unless semester.name == "" or semester.name == nil %}
                 <a href = "{{ semester.items[0].semester_key }}" class = "section-link">
@@ -105,9 +115,9 @@
                         {% assign total_projects = site.projects
                             | where: "course_key", page.course_key 
                             | where: "semester_key", semester.items[0].semester_key %}
-                        {% assign total_num = total_projects | size | minus: 1 %}
-                        {% assign all_projects_total = all_projects_total
-                            | plus: total_num %}
+                        {% assign total_num = total_projects
+                            | where_exp: "p", "p.layout == 'project_page'"
+                            | size %}
                         <span class="directory__value">{{ total_num }}<span>Projects</span></span>
                     </section>
                 </a>
