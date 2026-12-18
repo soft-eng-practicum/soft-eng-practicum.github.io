@@ -5,6 +5,7 @@ phrase: "Campus mapping project internship continuation"
 tech: [ "React", "Next.js", "JavaScript", "SVG", "JSON", "Bootstrap", "GitHub Actions" ]
 prof: "gunay"
 client: "Georgia Gwinnett College"
+demo-url: "https://ggc-sd.github.io/ggcmaps-fall25/"
 description: "Continuing development of GGC Maps, an interactive campus map that helps Georgia Gwinnett College students and visitors find buildings, rooms, and campus services."
 logo-full: ""
 logo-thumb: ""

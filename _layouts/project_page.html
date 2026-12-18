@@ -92,10 +92,12 @@ layout: default
 
         <section class = "basic-bio">
 
-            {% if page.logo-full and page.logo-thumb %}
+            {% assign logo_thumb = page.logo-thumb | default: page.logo-full %}
+            {% assign logo_full = page.logo-full | default: logo_thumb %}
+            {% if logo_thumb != blank %}
                 <div>
-                    <a id="lightgallery" href="../images/{{ page.logo-full }}">
-                        <img class="logo-thumb" src="../images/{{ page.logo-thumb }}" alt="{{ page.title }} logo">
+                    <a id="lightgallery" href="../images/{{ logo_full }}">
+                        <img class="logo-thumb" src="../images/{{ logo_thumb }}" alt="{{ page.title }} logo">
                     </a>
                 </div>
             {% endif %}

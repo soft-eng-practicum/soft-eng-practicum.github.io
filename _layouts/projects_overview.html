@@ -158,12 +158,15 @@ layout: default
                         {% endif %}
                     </div>
 
-                    <div>
-                        <a id="lightgallery" href="images/{{ project.logo-full }}">
-                            <img class="logo-thumb" src="images/{{
-                                project.logo-thumb }}">
-                        </a>
-                    </div>
+                    {% assign logo_thumb = project.logo-thumb | default: project.logo-full %}
+                    {% assign logo_full = project.logo-full | default: logo_thumb %}
+                    {% if logo_thumb != blank %}
+                        <div>
+                            <a id="lightgallery" href="images/{{ logo_full }}">
+                                <img class="logo-thumb" src="images/{{ logo_thumb }}" alt="{{ project.title | escape }} logo">
+                            </a>
+                        </div>
+                    {% endif %}
 
                     {% assign students = "" | split: "," %}
                     {% for s in site.students %}
@@ -439,12 +442,15 @@ layout: default
                         {% endif %}
                     </div>
 
-                    <div>
-                        <a id="lightgallery" href="images/{{ project.logo-full }}">
-                            <img class="logo-thumb" src="images/{{
-                                project.logo-thumb }}">
-                        </a>
-                    </div>
+                    {% assign logo_thumb = project.logo-thumb | default: project.logo-full %}
+                    {% assign logo_full = project.logo-full | default: logo_thumb %}
+                    {% if logo_thumb != blank %}
+                        <div>
+                            <a id="lightgallery" href="images/{{ logo_full }}">
+                                <img class="logo-thumb" src="images/{{ logo_thumb }}" alt="{{ project.title | escape }} logo">
+                            </a>
+                        </div>
+                    {% endif %}
 
                     {% assign students = "" | split: "," %}
                     {% for s in site.students %}
